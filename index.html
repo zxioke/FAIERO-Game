@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Card Collaborative Story Creation Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Socket.IO 客户端库 -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- Room Selection Page -->
+    <div id="roomSelection" class="page">
+        <div class="container">
+            <div class="language-toggle">
+                <button type="button" class="lang-btn" data-lang="en" data-i18n="langEnglish">EN</button>
+                <button type="button" class="lang-btn" data-lang="zh" data-i18n="langChinese">中文</button>
+            </div>
+            <h1 data-i18n="roomSelectionTitle">AI Card Collaborative Story Creation</h1>
+            <div class="room-form">
+                <h2 data-i18n="roomFormTitle">Select Player and Enter Room</h2>
+                <div class="form-group">
+                    <label data-i18n="selectPlayerLabel">Select Player:</label>
+                    <select id="characterSelect">
+                        <option value="1" data-i18n="playerOption1">Player 1</option>
+                        <option value="2" data-i18n="playerOption2">Player 2</option>
+                        <option value="3" data-i18n="playerOption3">Player 3</option>
+                    </select>
+                </div>
+                <div class="room-input">
+                    <label data-i18n="roomNumberLabel">Room Number:</label>
+                    <input type="text" id="roomNumber" placeholder="Enter room number" data-i18n-placeholder="roomNumberPlaceholder">
+                </div>
+                <button id="enterRoom" class="btn btn-primary" data-i18n="enterRoomButton">Enter Room</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <div id="mainPage" class="page hidden">
+        <div class="container">
+            <h1 data-i18n="mainHeader">Game</h1>
+            <div class="player-info">
+                <div class="info-pill">
+                    <span class="info-label" data-i18n="currentPlayerLabel">Player:</span>
+                    <span class="info-value" id="currentPlayer">P1</span>
+                </div>
+                <div class="info-pill info-pill-room">
+                    <span class="info-label" data-i18n="currentRoomLabel">Room:</span>
+                    <span class="info-value" id="currentRoom">XXXX</span>
+                    <button class="btn btn-quit" data-i18n="quitRoomButton">Quit Room</button>
+                </div>
+            </div>
+            
+            <!-- Game Buttons Area -->
+            <div class="game-buttons">
+                <!-- First Row: Three Hero Buttons -->
+                <div class="hero-buttons">
+                    <button id="hero1" class="game-btn hero-btn" data-hero="1">
+                        <div class="btn-content">
+                            <div class="btn-image" id="hero1-image"></div>
+                            <div class="btn-label" data-i18n="heroButton1">Hero 1</div>
+                        </div>
+                    </button>
+                    <button id="hero2" class="game-btn hero-btn" data-hero="2">
+                        <div class="btn-content">
+                            <div class="btn-image" id="hero2-image"></div>
+                            <div class="btn-label" data-i18n="heroButton2">Hero 2</div>
+                        </div>
+                    </button>
+                    <button id="hero3" class="game-btn hero-btn" data-hero="3">
+                        <div class="btn-content">
+                            <div class="btn-image" id="hero3-image"></div>
+                            <div class="btn-label" data-i18n="heroButton3">Hero 3</div>
+                        </div>
+                    </button>
+                </div>
+                
+                <!-- Second Row: Villain and Weapon Buttons -->
+                <div class="special-buttons">
+                    <button id="villain" class="game-btn villain-btn">
+                        <div class="btn-content">
+                            <div class="btn-image" id="villain-image"></div>
+                            <div class="btn-label" data-i18n="villainButton">Villain</div>
+                        </div>
+                    </button>
+                    <button id="weapon" class="game-btn weapon-btn">
+                        <div class="btn-content">
+                            <div class="btn-image" id="weapon-image"></div>
+                            <div class="btn-label" data-i18n="weaponButton">Weapon</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Shared Editor -->
+            <div class="shared-editor">
+                <h3 data-i18n="sharedDraftTitle">Draft</h3>
+                <textarea id="sharedText" placeholder="Please write your story..." data-i18n-placeholder="sharedTextPlaceholder"></textarea>
+                
+                <!-- Story Suggestion Feature -->
+                <div class="story-suggestion-section">
+                    <button id="generateStorySuggestionBtn" class="btn btn-primary" data-i18n="storySuggestionButton">AI suggestion</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Hero Story Creation Modal -->
+    <div id="heroCreationModal" class="modal hero-modal hidden">
+        <div class="modal-content hero-creation-modal">
+            <div class="modal-header">
+                <h2 data-i18n="heroCreationTitle">Hero Story Workshop</h2>
+                <button class="close-btn" onclick="closeHeroCreationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Hero Selector -->
+                <div class="hero-selector-section">
+                    <h3 data-i18n="heroSelectorTitle">Select Hero</h3>
+                    <div class="hero-tabs">
+                        <button class="hero-tab active" data-hero="1" onclick="switchHero(1)" data-i18n="heroTab1">Hero 1</button>
+                        <button class="hero-tab" data-hero="2" onclick="switchHero(2)" data-i18n="heroTab2">Hero 2</button>
+                        <button class="hero-tab" data-hero="3" onclick="switchHero(3)" data-i18n="heroTab3">Hero 3</button>
+                    </div>
+                </div>
+
+                <!-- Hero Info -->
+                <div class="hero-info-section">
+                    <div class="hero-preview">
+                        <div class="hero-image-container">
+                            <div id="currentHeroImagePreview" class="current-hero-image">
+                                <span data-i18n="noImagePlaceholder">No image yet</span>
+                            </div>
+                            <div class="hero-status">
+                                <span id="currentHeroName" data-i18n="heroTab1">Hero 1</span>
+                                <span id="currentHeroStatus" class="status-badge" data-i18n="statusIncomplete">Incomplete</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Creation -->
+                <div class="story-creation-section">
+                    <div class="story-header">
+                        <h3 data-i18n="heroStoryTitle">Hero Story</h3>
+                        <div class="story-tools">
+                            <span id="wordCount" class="word-count" data-i18n="wordCountLabel">0 words</span>
+                        </div>
+                    </div>
+                    <div class="story-editor">
+                        <textarea id="heroStoryEditor" placeholder="Write your hero story here..." data-i18n-placeholder="heroStoryPlaceholder"></textarea>
+                    </div>
+                </div>
+
+                <!-- Image Creation -->
+                <div class="image-creation-section">
+                    <h3 data-i18n="heroImageTitle">Hero Portrait</h3>
+                    <div class="image-options">
+                        <div class="upload-option">
+                            <h4 data-i18n="uploadImageTitle">Upload Image</h4>
+                            <div class="upload-area" onclick="triggerFileUpload()">
+                                <div class="upload-icon">📁</div>
+                                <p data-i18n="uploadInstruction">Click to upload or drag an image here</p>
+                                <small data-i18n="uploadFormats">Supports JPG, PNG, GIF</small>
+                            </div>
+                            <input type="file" id="heroFileInput" accept="image/*" style="display: none;">
+                            <div class="upload-buttons">
+                                <button onclick="takeHeroPhoto()" class="btn btn-secondary" data-i18n="takePhotoButton">📷 Take Photo</button>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-generation-option">
+                            <h4 data-i18n="aiImageTitle">AI Generated Image</h4>
+                            <div class="ai-prompt-section">
+                                <textarea id="aiPromptInput" placeholder="Describe the hero appearance you want..." data-i18n-placeholder="aiPromptPlaceholder"></textarea>
+                                <div class="ai-style-options">
+                                    <label data-i18n="styleLabel">Style:</label>
+                                    <select id="aiStyleSelect">
+                                        <option value="fantasy" data-i18n="styleFantasy">Fantasy</option>
+                                        <option value="realistic" data-i18n="styleRealistic">Realistic</option>
+                                        <option value="anime" data-i18n="styleAnime">Anime</option>
+                                        <option value="cartoon" data-i18n="styleCartoon">Cartoon</option>
+                                    </select>
+                                </div>
+                                <button id="generateHeroImageBtn" class="btn btn-primary" data-i18n="generateHeroImageButton">🎨 Generate Hero Image</button>
+                            </div>
+                            
+                            <div id="aiGenerationResult" class="ai-generation-result hidden">
+                                <h4 data-i18n="generationResultTitle">Generation Result</h4>
+                                <div id="aiImagePreview" class="ai-image-preview"></div>
+                                <div class="ai-image-actions">
+                                    <button id="confirmAiImageBtn" class="btn btn-confirm" data-i18n="confirmImageButton">✅ Use This Image</button>
+                                    <button id="regenerateImageBtn" class="btn btn-regenerate" data-i18n="regenerateButton">🔄 Regenerate</button>
+                                    <button id="editPromptBtn" class="btn btn-secondary" data-i18n="editPromptButton">✏️ Edit Prompt</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collaboration Info -->
+                <div class="collaboration-section">
+                    <h3 data-i18n="collaborationStatusTitle">Collaboration Status</h3>
+                    <div class="collaboration-info">
+                        <div class="online-players">
+                            <span data-i18n="onlinePlayersLabel">Online Players:</span>
+                            <div id="onlinePlayersList" class="players-list"></div>
+                        </div>
+                        <div class="hero-progress">
+                            <div class="progress-item">
+                                <span data-i18n="heroLabel1">Hero 1</span>
+                                <div class="progress-bar">
+                                    <div id="hero1Progress" class="progress-fill"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <span data-i18n="heroLabel2">Hero 2</span>
+                                <div class="progress-bar">
+                                    <div id="hero2Progress" class="progress-fill"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <span data-i18n="heroLabel3">Hero 3</span>
+                                <div class="progress-bar">
+                                    <div id="hero3Progress" class="progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="modal-actions">
+                    <button id="saveHeroBtn" class="btn btn-success" data-i18n="saveHeroButton">💾 Save Hero</button>
+                    <button id="previewHeroBtn" class="btn btn-secondary" data-i18n="previewHeroButton">👁️ Preview Card</button>
+                    <button class="btn btn-secondary" onclick="closeHeroCreationModal()" data-i18n="closeButton">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Villain Creation Modal -->
+    <div id="villainModal" class="modal villain-modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="villainModalTitle">Villain - Story Creation</h2>
+                <button class="close-btn" onclick="closeVillainModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="story-section">
+                    <h3><span data-i18n="myVillainStoryTitle">My Villain Story</span> <span id="myVillainCompletionStatus" class="completion-checkmark hidden">✓</span></h3>
+                    <textarea id="villainStory" placeholder="Describe the villain's story..." data-i18n-placeholder="villainStoryPlaceholder"></textarea>
+                </div>
+                
+                <div class="image-section">
+                    <h3 data-i18n="villainImageTitle">Villain Image</h3>
+                    <div class="image-upload">
+                        <div id="villainImagePreview" class="image-preview">
+                            <img id="villainImage" style="display: none; max-width: 100%; max-height: 200px;">
+                            <span id="villainImagePlaceholder" data-i18n="noImagePlaceholder">No image yet</span>
+                        </div>
+                        <div class="upload-buttons">
+                            <button onclick="uploadVillainFromGallery()" class="btn btn-secondary" data-i18n="uploadFromGalleryButton">Upload from Gallery</button>
+                            <button onclick="takeVillainPhoto()" class="btn btn-secondary" data-i18n="takePhotoButton">📷 Take Photo</button>
+                            <input type="file" id="villainFileInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="other-stories-section">
+                    <h3 data-i18n="otherVillainStoriesTitle">Villain Stories from Other Players</h3>
+                    <div class="other-story">
+                        <h4><span data-i18n="player1VillainStoryTitle">Player 1 Villain Story</span> <span id="player1VillainCompletionStatus" class="completion-checkmark hidden">✓</span></h4>
+                        <textarea id="villainStoryPlayer1" readonly placeholder="Player 1 has not written a villain story yet..." data-i18n-placeholder="villainStoryPlayer1Placeholder"></textarea>
+                    </div>
+                    <div class="other-story">
+                        <h4><span data-i18n="player2VillainStoryTitle">Player 2 Villain Story</span> <span id="player2VillainCompletionStatus" class="completion-checkmark hidden">✓</span></h4>
+                        <textarea id="villainStoryPlayer2" readonly placeholder="Player 2 has not written a villain story yet..." data-i18n-placeholder="villainStoryPlayer2Placeholder"></textarea>
+                    </div>
+                    <div class="other-story">
+                        <h4><span data-i18n="player3VillainStoryTitle">Player 3 Villain Story</span> <span id="player3VillainCompletionStatus" class="completion-checkmark hidden">✓</span></h4>
+                        <textarea id="villainStoryPlayer3" readonly placeholder="Player 3 has not written a villain story yet..." data-i18n-placeholder="villainStoryPlayer3Placeholder"></textarea>
+                    </div>
+                </div>
+                
+                <div class="completion-section">
+                    <button id="completeVillainCreation" class="btn btn-primary" data-i18n="completeCreationButton">Content Creation Complete</button>
+                    
+                    <div id="allPlayersCompleteSection" class="all-complete-section hidden">
+                        <h4 style="text-align: center;" data-i18n="allPlayersCompleteLabel">All players have finished their stories</h4>
+                        <div class="ai-suggestion-buttons">
+                            <button id="generateAiSuggestion" class="btn btn-primary" data-i18n="generateAiSuggestionButton">Generate AI Suggestion</button>
+                            <button id="generateVillainImage" class="btn btn-success hidden" data-i18n="generateFromSuggestionButton">Create Image from Suggestion</button>
+                            <button id="generateSuggestionAndImage" class="btn btn-primary" data-i18n="generateImageButton">Generate Image</button>
+                        </div>
+                        <div id="villainAiSuggestionResult" class="ai-suggestion-result hidden">
+                            <h4 data-i18n="aiSuggestionTitle">AI Suggestion</h4>
+                            <div id="villainAiSuggestionText" class="suggestion-text"></div>
+                            <div id="selectedVillainStory" class="selected-story"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="villainGeneratedImage" class="generated-image hidden">
+                        <h4 data-i18n="villainGeneratedImageTitle">Generated Villain Image</h4>
+                        <div id="villainAiImagePreview"></div>
+                        <div class="ai-image-actions">
+                            <button id="confirmVillainAiImage" class="btn btn-confirm" data-i18n="confirmImageButton">✅ Use This Image</button>
+                            <button id="regenerateVillainImage" class="btn btn-regenerate" data-i18n="regenerateButton">🔄 Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero 1 Modal -->
+    <div id="heroModal1" class="modal hero-modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="heroModal1Title">Hero 1 - Story Creation</h2>
+                <button class="close-btn" onclick="closeHeroModal(1)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="story-section">
+                    <h3 data-i18n="heroStoryTitle">Hero Story</h3>
+                    <textarea id="heroStory1" placeholder="Please enter the hero story..." data-i18n-placeholder="heroStoryModalPlaceholder"></textarea>
+                </div>
+                
+                <div class="image-section">
+                    <h3 data-i18n="heroImageTitle">Hero Portrait</h3>
+                    <div class="image-upload">
+                        <div class="image-preview">
+                            <img id="heroImage1" style="display: none; max-width: 100%; max-height: 200px;">
+                            <span id="heroImagePlaceholder1" data-i18n="noImagePlaceholder">No image yet</span>
+                        </div>
+                        <div class="upload-buttons">
+                            <input type="file" id="fileInput1" accept="image/*" style="display: none;">
+                            <button onclick="document.getElementById('fileInput1').click()" class="btn btn-secondary" data-i18n="uploadImageButton">Upload Image</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-generation-section">
+                    <h3 data-i18n="aiImageTitle">AI Generated Image</h3>
+                    <button id="generateHeroImage1" class="btn btn-primary" data-i18n="generateHeroImageButton">🎨 Generate Hero Image</button>
+                    <div id="generatedImage1" class="generated-image hidden">
+                        <div id="aiImagePreview1" class="ai-image-preview"></div>
+                        <div class="ai-image-actions">
+                            <button id="confirmAiImage1" class="btn btn-confirm" data-i18n="confirmImageButton">✅ Use This Image</button>
+                            <button id="regenerateImage1" class="btn btn-regenerate" data-i18n="regenerateButton">🔄 Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero 2 Modal -->
+    <div id="heroModal2" class="modal hero-modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="heroModal2Title">Hero 2 - Story Creation</h2>
+                <button class="close-btn" onclick="closeHeroModal(2)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="story-section">
+                    <h3 data-i18n="heroStoryTitle">Hero Story</h3>
+                    <textarea id="heroStory2" placeholder="Please enter the hero story..." data-i18n-placeholder="heroStoryModalPlaceholder"></textarea>
+                </div>
+                
+                <div class="image-section">
+                    <h3 data-i18n="heroImageTitle">Hero Portrait</h3>
+                    <div class="image-upload">
+                        <div class="image-preview">
+                            <img id="heroImage2" style="display: none; max-width: 100%; max-height: 200px;">
+                            <span id="heroImagePlaceholder2" data-i18n="noImagePlaceholder">No image yet</span>
+                        </div>
+                        <div class="upload-buttons">
+                            <input type="file" id="fileInput2" accept="image/*" style="display: none;">
+                            <button onclick="document.getElementById('fileInput2').click()" class="btn btn-secondary" data-i18n="uploadImageButton">Upload Image</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-generation-section">
+                    <h3 data-i18n="aiImageTitle">AI Generated Image</h3>
+                    <button id="generateHeroImage2" class="btn btn-primary" data-i18n="generateHeroImageButton">🎨 Generate Hero Image</button>
+                    <div id="generatedImage2" class="generated-image hidden">
+                        <div id="aiImagePreview2" class="ai-image-preview"></div>
+                        <div class="ai-image-actions">
+                            <button id="confirmAiImage2" class="btn btn-confirm" data-i18n="confirmImageButton">✅ Use This Image</button>
+                            <button id="regenerateImage2" class="btn btn-regenerate" data-i18n="regenerateButton">🔄 Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero 3 Modal -->
+    <div id="heroModal3" class="modal hero-modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="heroModal3Title">Hero 3 - Story Creation</h2>
+                <button class="close-btn" onclick="closeHeroModal(3)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="story-section">
+                    <h3 data-i18n="heroStoryTitle">Hero Story</h3>
+                    <textarea id="heroStory3" placeholder="Please enter the hero story..." data-i18n-placeholder="heroStoryModalPlaceholder"></textarea>
+                </div>
+                
+                <div class="image-section">
+                    <h3 data-i18n="heroImageTitle">Hero Portrait</h3>
+                    <div class="image-upload">
+                        <div class="image-preview">
+                            <img id="heroImage3" style="display: none; max-width: 100%; max-height: 200px;">
+                            <span id="heroImagePlaceholder3" data-i18n="noImagePlaceholder">No image yet</span>
+                        </div>
+                        <div class="upload-buttons">
+                            <input type="file" id="fileInput3" accept="image/*" style="display: none;">
+                            <button onclick="document.getElementById('fileInput3').click()" class="btn btn-secondary" data-i18n="uploadImageButton">Upload Image</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-generation-section">
+                    <h3 data-i18n="aiImageTitle">AI Generated Image</h3>
+                    <button id="generateHeroImage3" class="btn btn-primary" data-i18n="generateHeroImageButton">🎨 Generate Hero Image</button>
+                    <div id="generatedImage3" class="generated-image hidden">
+                        <div id="aiImagePreview3" class="ai-image-preview"></div>
+                        <div class="ai-image-actions">
+                            <button id="confirmAiImage3" class="btn btn-confirm" data-i18n="confirmImageButton">✅ Use This Image</button>
+                            <button id="regenerateImage3" class="btn btn-regenerate" data-i18n="regenerateButton">🔄 Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weapon Creation Modal -->
+    <div id="weaponModal" class="modal weapon-modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="weaponModalTitle">Hero Weapon - Story Creation</h2>
+                <button class="close-btn" onclick="closeWeaponModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="story-section">
+                    <h3><span data-i18n="myWeaponStoryTitle">My Weapon Story</span> <span id="myWeaponCompletionStatus" class="completion-checkmark hidden">✓</span></h3>
+                    <textarea id="weaponStory" placeholder="Describe the weapon's story..." data-i18n-placeholder="weaponStoryPlaceholder"></textarea>
+                </div>
+                
+                <div class="image-section">
+                    <h3 data-i18n="weaponImageTitle">Weapon Image</h3>
+                    <div class="image-upload">
+                        <div id="weaponImagePreview" class="image-preview">
+                            <img id="weaponImage" style="display: none; max-width: 100%; max-height: 200px;">
+                            <span id="weaponImagePlaceholder" data-i18n="noImagePlaceholder">No image yet</span>
+                        </div>
+                        <div class="upload-buttons">
+                            <button onclick="uploadWeaponFromGallery()" class="btn btn-secondary" data-i18n="uploadFromGalleryButton">Upload from Gallery</button>
+                            <button onclick="takeWeaponPhoto()" class="btn btn-secondary" data-i18n="takePhotoButton">📷 Take Photo</button>
+                            <input type="file" id="weaponFileInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="other-stories-section">
+                    <h3 data-i18n="otherWeaponStoriesTitle">Weapon Stories from Other Players</h3>
+                    <div class="other-story">
+                        <h4><span data-i18n="player1WeaponStoryTitle">Player 1 Weapon Story</span> <span id="player1WeaponCompletionStatus" class="completion-checkmark hidden">✓</span></h4>
+                        <textarea id="weaponStoryPlayer1" readonly placeholder="Player 1 has not written a weapon story yet..." data-i18n-placeholder="weaponStoryPlayer1Placeholder"></textarea>
+                    </div>
+                    <div class="other-story">
+                        <h4><span data-i18n="player2WeaponStoryTitle">Player 2 Weapon Story</span> <span id="player2WeaponCompletionStatus" class="completion-checkmark hidden">✓</span></h4>
+                        <textarea id="weaponStoryPlayer2" readonly placeholder="Player 2 has not written a weapon story yet..." data-i18n-placeholder="weaponStoryPlayer2Placeholder"></textarea>
+                    </div>
+                    <div class="other-story">
+                        <h4><span data-i18n="player3WeaponStoryTitle">Player 3 Weapon Story</span> <span id="player3WeaponCompletionStatus" class="completion-checkmark hidden">✓</span></h4>
+                        <textarea id="weaponStoryPlayer3" readonly placeholder="Player 3 has not written a weapon story yet..." data-i18n-placeholder="weaponStoryPlayer3Placeholder"></textarea>
+                    </div>
+                </div>
+                
+                <div class="completion-section">
+                    <button id="completeWeaponCreation" class="btn btn-primary" data-i18n="completeCreationButton">Content Creation Complete</button>
+                    
+                    <div id="allPlayersCompleteWeaponSection" class="all-complete-section hidden">
+                        <h4 style="text-align: center;" data-i18n="allPlayersCompleteLabel">All players have finished their stories</h4>
+                        <div class="ai-suggestion-buttons">
+                            <button id="generateWeaponAiSuggestion" class="btn btn-primary" data-i18n="generateAiSuggestionButton">Generate AI Suggestion</button>
+                            <button id="generateWeaponSuggestionAndImage" class="btn btn-primary" data-i18n="generateImageButton">Generate Image</button>
+                        </div>
+                        <div id="weaponAiSuggestionResult" class="ai-suggestion-result hidden">
+                            <h4 data-i18n="aiSuggestionTitle">AI Suggestion</h4>
+                            <div id="weaponAiSuggestionText" class="suggestion-text"></div>
+                            <div id="selectedWeaponStory" class="selected-story"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="weaponGeneratedImage" class="generated-image hidden">
+                        <h4 data-i18n="weaponGeneratedImageTitle">Generated Weapon Image</h4>
+                        <div id="weaponAiImagePreview"></div>
+                        <div class="ai-image-actions">
+                            <button id="confirmWeaponAiImage" class="btn btn-confirm" data-i18n="confirmImageButton">✅ Use This Image</button>
+                            <button id="regenerateWeaponImage" class="btn btn-regenerate" data-i18n="regenerateButton">🔄 Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Suggestion Modal -->
+    <div id="storySuggestionModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="storySuggestionModalTitle">🎭 AI Story Suggestions</h2>
+                <button class="close-btn" onclick="closeStorySuggestionModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="suggestion-loading hidden" id="suggestionLoading">
+                    <div class="loading-spinner"></div>
+                    <p data-i18n="storySuggestionLoading">AI is analyzing all story content. Generating suggestions...</p>
+                </div>
+                
+                <div class="suggestion-result hidden" id="suggestionResult">
+                    <h3 data-i18n="storySuggestionResultTitle">Suggestions Based on Current Stories</h3>
+                    <div class="current-content-summary">
+                        <h4 data-i18n="currentContentSummaryTitle">Current Content Overview</h4>
+                        <div id="contentSummary" class="content-summary"></div>
+                    </div>
+                    
+                    <div class="ai-suggestions">
+                        <h4 data-i18n="aiStorySuggestionsTitle">AI Story Suggestions</h4>
+                        <div id="aiSuggestionText" class="suggestion-text"></div>
+                    </div>
+                    
+                    <div class="suggestion-actions">
+                        <button id="regenerateSuggestion" class="btn btn-secondary" data-i18n="regenerateSuggestionButton">🔄 Regenerate Suggestion</button>
+                        <button id="applySuggestion" class="btn btn-primary" data-i18n="applySuggestionButton">📝 Apply to Shared Editor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="ai-service.js"></script>
+    <script src="ai-config.js"></script>
+    <script src="script-simple.js"></script>
+</body>
+</html>

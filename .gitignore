@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Runtime / generated state
+data/
+villain-stories-storage/
+weapon-stories-storage/
+test-results/
+playwright-report/
+
+# Local environment / secrets
+.env
+.env.local
+*.local.env
+
+# OS / editor / tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+
+# Paper drafting (kept out of the public research artifact)
+*.pdf
+overleaf-source.MD
+Revision_Response_Reviewer.md

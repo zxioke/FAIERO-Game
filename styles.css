@@ -1,0 +1,1577 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 页面切换 */
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 房间选择页面 */
+#roomSelection h1 {
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.room-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    min-width: 400px;
+}
+
+.room-form h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+
+.language-toggle {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.lang-btn {
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.75rem;
+    line-height: 1;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lang-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+}
+
+.character-selection,
+.room-input {
+    margin-bottom: 1.5rem;
+}
+
+.character-selection label,
+.room-input label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #555;
+}
+
+.character-selection select,
+.room-input input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.character-selection select:focus,
+.room-input input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+    background: #f8f9fa;
+    color: #333;
+    border: 2px solid #ddd;
+    margin: 0.5rem;
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+/* 主页面样式 */
+#mainPage {
+    align-items: flex-start;
+    padding-top: 2rem;
+}
+
+#mainPage h1 {
+    text-align: center;
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.player-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.info-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1.1rem;
+    min-height: 2.4rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.65);
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.info-label {
+    opacity: 0.92;
+}
+
+.info-value {
+    color: white;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.info-pill-room {
+    padding-right: 0.5rem;
+}
+
+.player-info .btn-quit {
+    margin-left: 0.6rem;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff8a8a, #ff6b6b);
+    color: white;
+    border: none;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255,107,107,0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.player-info .btn-quit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(255,107,107,0.45);
+}
+
+/* 游戏按钮区域 */
+.game-buttons {
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.special-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* 游戏按钮样式 */
+.game-btn {
+    width: 200px;
+    height: 150px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+    position: relative;
+}
+
+.game-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.game-btn:active {
+    transform: translateY(-2px);
+}
+
+/* Hero Buttons - Orange */
+.hero-btn {
+    background: linear-gradient(135deg, #FF9500 0%, #FF7A00 100%);
+}
+
+/* Hero Button States */
+.hero-btn.available {
+    background: linear-gradient(135deg, #FF9500 0%, #FF7A00 100%);
+    border: 2px solid transparent;
+}
+
+.hero-btn.owned-by-me {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    border: 3px solid #2E7D32;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+}
+
+.hero-btn.occupied {
+    background: linear-gradient(135deg, #9E9E9E 0%, #757575 100%);
+    border: 2px solid #616161;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.hero-btn.occupied:hover {
+    transform: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Villain Button - Purple */
+.villain-btn {
+    background: linear-gradient(135deg, #7B68EE 0%, #6A5ACD 100%);
+}
+
+/* 新英雄创作弹窗样式 */
+.hero-creation-modal {
+    max-width: 900px;
+    width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.hero-creation-modal .modal-body {
+    padding: 0;
+}
+
+/* 英雄选择器 */
+.hero-selector-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1.5rem;
+    margin: -1.5rem -1.5rem 0 -1.5rem;
+    border-radius: 15px 15px 0 0;
+}
+
+.hero-selector-section h3 {
+    color: white;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.hero-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.hero-tab {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+
+.hero-tab:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.hero-tab.active {
+    background: white;
+    color: #667eea;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 英雄信息展示 */
+.hero-info-section {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.hero-preview {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image-container {
+    text-align: center;
+}
+
+.current-hero-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 15px;
+    background: white;
+    border: 3px solid #667eea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.current-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#currentHeroName {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: #ffc107;
+    color: #333;
+}
+
+.status-badge.completed {
+    background: #28a745;
+    color: white;
+}
+
+/* 故事创作区域 */
+.story-creation-section {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.story-tools {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-assist {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.word-count {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.story-editor {
+    position: relative;
+}
+
+#heroStoryEditor {
+    width: 100%;
+    min-height: 200px;
+    padding: 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+#heroStoryEditor:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.editor-toolbar {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.toolbar-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.toolbar-btn:hover {
+    background: #f8f9fa;
+    border-color: #667eea;
+    transform: translateY(-1px);
+}
+
+/* 图片创作区域 */
+.image-creation-section {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.image-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.upload-option,
+.ai-generation-option {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.upload-area {
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 1rem;
+}
+
+.upload-area:hover {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.upload-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.ai-prompt-section textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    resize: vertical;
+}
+
+.ai-style-options {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.ai-style-options select {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.ai-generation-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.ai-image-preview {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.ai-image-preview img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ai-image-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* 协作信息 */
+.collaboration-section {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.collaboration-info {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.online-players {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.players-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.player-badge {
+    padding: 0.25rem 0.75rem;
+    background: #667eea;
+    color: white;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.hero-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.progress-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-item span {
+    min-width: 60px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(45deg, #28a745, #20c997);
+    transition: width 0.3s;
+    width: 0%;
+}
+
+/* 反派模态框居中样式 */
+.villain-modal-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.villain-modal-centered .story-section,
+.villain-modal-centered .image-section,
+.villain-modal-centered .other-stories-section,
+.villain-modal-centered .completion-section {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+}
+
+.villain-modal-centered .ai-suggestion-result {
+    text-align: left;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+.villain-modal-centered .suggestion-text {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* 操作按钮 */
+.modal-actions {
+    padding: 1.5rem;
+    background: white;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+}
+
+.btn-confirm {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+}
+
+.btn-regenerate {
+    background: linear-gradient(45deg, #ffc107, #fd7e14);
+    color: white;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .hero-creation-modal {
+        width: 95vw;
+        max-height: 95vh;
+    }
+    
+    .image-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .collaboration-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-tabs {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+/* Weapon Button - Green */
+.weapon-btn {
+    background: linear-gradient(135deg, #00C851 0%, #00A849 100%);
+}
+
+.btn-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 1rem;
+}
+
+.btn-image {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 当按钮有背景图片时，让图片覆盖整个按钮 */
+.game-btn.has-image {
+    padding: 0;
+    background: none;
+}
+
+.game-btn.has-image .btn-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+}
+
+.game-btn.has-image .btn-image {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 15px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.game-btn.has-image .btn-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    z-index: 1;
+}
+
+.btn-image:empty::before {
+    content: '🎭';
+}
+
+.hero-btn .btn-image:empty::before {
+    content: '⚔️';
+}
+
+.villain-btn .btn-image:empty::before {
+    content: '👹';
+}
+
+.weapon-btn .btn-image:empty::before {
+    content: '🗡️';
+}
+
+.btn-label {
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* 共同编辑区域 */
+.shared-editor {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.shared-editor h3 {
+    margin-bottom: 1rem;
+    color: #333;
+    text-align: center;
+}
+
+#sharedText {
+    width: 100%;
+    min-height: 150px;
+    padding: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+#sharedText:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* 模态框样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Hero Modal Theme - Orange */
+.hero-modal .modal-header {
+    background: linear-gradient(45deg, #FF9500, #FF7A00);
+}
+
+.hero-modal .btn-primary {
+    background: linear-gradient(45deg, #FF9500, #FF7A00);
+}
+
+.hero-modal .btn-primary:hover {
+    background: linear-gradient(45deg, #FF8000, #FF6500);
+    transform: translateY(-2px);
+}
+
+.hero-modal #heroStoryEditor:focus,
+.hero-modal textarea:focus {
+    border-color: #FF9500;
+    box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.1);
+}
+
+/* Villain Modal Theme - Purple */
+.villain-modal .modal-header {
+    background: linear-gradient(45deg, #7B68EE, #6A5ACD);
+}
+
+.villain-modal .btn-primary {
+    background: linear-gradient(45deg, #7B68EE, #6A5ACD);
+}
+
+.villain-modal .btn-primary:hover {
+    background: linear-gradient(45deg, #6A5ACD, #5A4FCF);
+    transform: translateY(-2px);
+}
+
+.villain-modal textarea:focus {
+    border-color: #7B68EE;
+    box-shadow: 0 0 0 3px rgba(123, 104, 238, 0.1);
+}
+
+/* Weapon Modal Theme - Green */
+.weapon-modal .modal-header {
+    background: linear-gradient(45deg, #00C851, #00A849);
+}
+
+.weapon-modal .btn-primary {
+    background: linear-gradient(45deg, #00C851, #00A849);
+}
+
+.weapon-modal .btn-primary:hover {
+    background: linear-gradient(45deg, #00A849, #009641);
+    transform: translateY(-2px);
+}
+
+.weapon-modal textarea:focus {
+    border-color: #00C851;
+    box-shadow: 0 0 0 3px rgba(0, 200, 81, 0.1);
+}
+
+/* Hero Modal Additional Styling */
+.hero-modal .hero-tabs .hero-tab.active {
+    background: #FF9500;
+    color: white;
+}
+
+.hero-modal .hero-tabs .hero-tab:hover {
+    background: rgba(255, 149, 0, 0.3);
+}
+
+.hero-modal .current-hero-image {
+    border-color: #FF9500;
+}
+
+.hero-modal .ai-image-actions .btn-confirm {
+    background: linear-gradient(45deg, #FF9500, #FF7A00);
+}
+
+.hero-modal .ai-image-actions .btn-regenerate {
+    background: linear-gradient(45deg, #FFA500, #FF8C00);
+}
+
+/* Villain Modal Additional Styling */
+.villain-modal .ai-image-actions .btn-confirm {
+    background: linear-gradient(45deg, #7B68EE, #6A5ACD);
+}
+
+.villain-modal .ai-image-actions .btn-regenerate {
+    background: linear-gradient(45deg, #9370DB, #8A2BE2);
+}
+
+.villain-modal #villainImagePreview.has-image {
+    border-color: #7B68EE;
+}
+
+/* Weapon Modal Additional Styling */
+.weapon-modal .ai-image-actions .btn-confirm {
+    background: linear-gradient(45deg, #00C851, #00A849);
+}
+
+.weapon-modal .ai-image-actions .btn-regenerate {
+    background: linear-gradient(45deg, #28A745, #20C997);
+}
+
+.weapon-modal #weaponImagePreview.has-image {
+    border-color: #00C851;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.close-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.modal-body {
+    padding: 2rem;
+    max-height: calc(90vh - 100px);
+    overflow-y: auto;
+}
+
+/* 故事编辑区域 */
+.story-section {
+    margin-bottom: 2rem;
+}
+
+.story-section h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+#heroStory1, #heroStory2, #heroStory3, #villainStory, #weaponStory {
+    width: 100%;
+    min-height: 150px;
+    padding: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+#heroStory1:focus, #heroStory2:focus, #heroStory3:focus, #villainStory:focus, #weaponStory:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* 反派模态框专用样式 */
+.other-stories-section {
+    margin-bottom: 2rem;
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.other-stories-section h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    text-align: center;
+}
+
+.other-story {
+    margin-bottom: 1.5rem;
+}
+
+.other-story:last-child {
+    margin-bottom: 0;
+}
+
+.other-story h4 {
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-size: 1rem;
+}
+
+#villainStoryPlayer1, #villainStoryPlayer2, #villainStoryPlayer3, #weaponStoryPlayer1, #weaponStoryPlayer2, #weaponStoryPlayer3 {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #fff;
+    color: #666;
+    resize: none;
+}
+
+#villainStoryPlayer1[readonly], #villainStoryPlayer2[readonly], #villainStoryPlayer3[readonly], #weaponStoryPlayer1[readonly], #weaponStoryPlayer2[readonly], #weaponStoryPlayer3[readonly] {
+    background: #f5f5f5;
+    cursor: default;
+}
+
+/* 反派图片预览 */
+#villainImagePreview {
+    width: 200px;
+    height: 200px;
+    border: 3px dashed #ddd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    background: #f8f9fa;
+    color: #666;
+    font-size: 1rem;
+    background-size: cover;
+    background-position: center;
+}
+
+#villainImagePreview.has-image {
+    border-style: solid;
+    border-color: #667eea;
+}
+
+/* 武器图片预览 */
+#weaponImagePreview {
+    width: 200px;
+    height: 200px;
+    border: 3px dashed #ddd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    background: #f8f9fa;
+    color: #666;
+    font-size: 1rem;
+    background-size: cover;
+    background-position: center;
+}
+
+#weaponImagePreview.has-image {
+    border-style: solid;
+    border-color: #667eea;
+}
+
+/* 反派AI图片预览 */
+#villainAiImagePreview {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 武器AI图片预览 */
+#weaponAiImagePreview {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 图片上传区域 */
+.image-section {
+    margin-bottom: 2rem;
+}
+
+.image-section h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.image-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-preview {
+    width: 200px;
+    height: 200px;
+    border: 3px dashed #ddd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    background: #f8f9fa;
+    color: #666;
+    font-size: 1rem;
+    background-size: cover;
+    background-position: center;
+}
+
+.image-preview.has-image {
+    border-style: solid;
+    border-color: #667eea;
+}
+
+.upload-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* AI生成区域 */
+.ai-section {
+    text-align: center;
+}
+
+.completion-section {
+    margin-top: 20px;
+}
+
+.completion-section .btn.completed {
+    background-color: #27ae60;
+    border-color: #27ae60;
+    cursor: not-allowed;
+}
+
+.completion-section .btn.completed:hover {
+    background-color: #27ae60;
+    border-color: #27ae60;
+}
+
+.all-complete-section {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #27ae60;
+    border-radius: 8px;
+    background-color: #f8fff8;
+}
+
+.all-complete-section h4 {
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.btn-success:disabled {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.ai-suggestion-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.ai-suggestion-buttons .btn {
+    min-width: 150px;
+}
+
+.ai-suggestion-result {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.suggestion-text {
+    padding: 10px;
+    background-color: white;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.selected-villain-info {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.selected-weapon-info {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.selected-story {
+    flex: 1;
+    padding: 10px;
+    background-color: white;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.selected-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+/* 已提交图标样式 */
+.submitted-icon {
+    color: #28a745;
+    font-weight: bold;
+    margin-left: 8px;
+    font-size: 1.1em;
+    background: #d4edda;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c3e6cb;
+}
+
+.generated-image {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.generated-image h4 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+#aiImagePreview1, #aiImagePreview2, #aiImagePreview3 {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    background-size: cover;
+    background-position: center;
+}
+
+.ai-image-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.ai-image-actions .btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.btn-confirm {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+}
+
+.btn-confirm:hover {
+    background: linear-gradient(45deg, #218838, #1ba085);
+    transform: translateY(-2px);
+}
+
+.btn-regenerate {
+    background: linear-gradient(45deg, #ffc107, #fd7e14);
+    color: white;
+}
+
+.btn-regenerate:hover {
+    background: linear-gradient(45deg, #e0a800, #e8590c);
+    transform: translateY(-2px);
+}
+
+/* 完成状态勾选标记样式 */
+.completion-checkmark {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-left: 8px;
+    display: inline-block;
+}
+
+.completion-checkmark.hidden {
+    display: none;
+}
+
+/* 完成状态按钮样式 */
+.btn.completed {
+    background-color: #28a745 !important;
+    color: white !important;
+    border-color: #28a745 !important;
+}
+
+.btn.completed:hover {
+    background-color: #218838 !important;
+    border-color: #1e7e34 !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .special-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .game-btn {
+        width: 250px;
+        margin-bottom: 1rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 1rem;
+    }
+    
+    .upload-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-secondary {
+        margin: 0.25rem;
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .room-form {
+        min-width: auto;
+        margin: 1rem;
+    }
+    
+    #mainPage h1 {
+        font-size: 1.5rem;
+    }
+    
+    .player-info {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .player-info span {
+        margin: 0.25rem 0;
+    }
+}
+
+/* 故事建议功能样式 */
+.story-suggestion-section {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.story-suggestion-section .btn {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+
+/* 故事建议模态框样式 */
+.suggestion-loading {
+    text-align: center;
+    padding: 2rem;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.suggestion-result {
+    padding: 1rem;
+}
+
+.current-content-summary {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.content-summary {
+    background: white;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.ai-suggestions {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #e8f5e8;
+    border-radius: 8px;
+    border-left: 4px solid #28a745;
+}
+
+.suggestion-text {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 5px;
+    margin-top: 0.5rem;
+    line-height: 1.8;
+    color: #333;
+    white-space: pre-wrap;
+}
+
+.suggestion-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.suggestion-actions .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    min-width: 150px;
+}
+
+/* 响应式设计 - 故事建议 */
+@media (max-width: 768px) {
+    .suggestion-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .suggestion-actions .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
